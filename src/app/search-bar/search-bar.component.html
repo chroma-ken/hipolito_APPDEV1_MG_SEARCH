@@ -1,0 +1,26 @@
+
+<div class="searchbutton">
+  <input type="text" [(ngModel)]="inputValue" placeholder="query">
+  <button>Search</button>
+
+  <br>
+
+</div>
+
+<div class="result" *ngIf="filteredWebsites.length > 0">
+    <h3>Search Results</h3>
+    <ul>
+    <li *ngFor="let item of filteredWebsites">
+       <a [routerLink]="['/searchresult']"
+       [queryParams]="{ title: item.title, description: item.description, url: item.url }">
+      {{ item.title }}
+    </a>
+      <p>{{ item.url }}</p>
+      <p>{{ item.description }}</p>
+    </li>
+  </ul>
+  </div>
+
+  <div *ngIf="inputValue && filteredWebsites.length === 0">
+  <p class="no-results">No results found for "{{ inputValue }}"</p>
+</div>
